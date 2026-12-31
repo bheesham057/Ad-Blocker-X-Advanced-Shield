@@ -1,0 +1,23 @@
+{
+  "name": "ad-blacker-advanced-shield",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A lightweight, profile-based WebExtension ad and tracker blocker.",
+  "scripts": {
+    "clean": "node scripts/build.mjs clean",
+    "build": "node scripts/build.mjs all",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:edge": "node scripts/build.mjs edge",
+    "build:brave": "node scripts/build.mjs brave",
+    "build:firefox": "node scripts/build.mjs firefox",
+    "build:safari": "node scripts/build.mjs safari",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.json && node --test tests/*.test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

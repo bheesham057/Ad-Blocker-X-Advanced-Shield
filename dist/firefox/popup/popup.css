@@ -1,0 +1,97 @@
+body {
+    width: 370px;
+    min-height: 500px
+}
+
+main {
+    padding: 14px;
+    display: grid;
+    gap: 13px;
+    animation: enter .22s ease
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+header h1 {
+    line-height: 1.1
+}
+
+header button {
+    margin-left: auto;
+    padding: 8px
+}
+
+.hero {
+    text-align: center
+}
+
+.shield {
+    border: 0;
+    background: none;
+    padding: 0;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%
+}
+
+.shield svg {
+    width: 100%;
+    height: 100%
+}
+
+.shield:hover:not(:disabled) svg {
+    transform: translateY(-2px)
+}
+
+svg {
+    transition: transform .2s
+}
+
+.shield .body {
+    fill: var(--raised);
+    stroke: var(--line);
+    stroke-width: 4;
+    transition: fill .35s, stroke .35s
+}
+
+.shield .mark {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 9;
+    stroke-linecap: round;
+    transition: stroke .35s
+}
+
+.shield[aria-pressed=true] .body {
+    fill: var(--glow);
+    stroke: var(--accent)
+}
+
+.shield[aria-pressed=true] .mark {
+    stroke: #063127
+}
+
+.summary {
+    text-align: center;
+    margin-top: 7px;
+    min-height: 2.9em
+}
+
+.site {
+    padding: 2px 14px
+}
+
+.row.first {
+    border: 0
+}
+
+#count {
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    width: max-content
+}

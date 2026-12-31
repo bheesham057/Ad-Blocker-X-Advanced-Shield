@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ad Blacker x Advanced Shield</title><link rel="icon" href="../icons/icon-32.png"><link rel="stylesheet" href="../ui/theme.css"><link rel="stylesheet" href="options.css"></head>
+<body>
+<nav aria-label="Sections"><div class="brand"><img src="../icons/icon-48.png" width="34" height="34" alt=""><b>Ad Blacker<br><small>Advanced Shield</small></b></div>
+<a href="#dashboard" data-icon="dashboard">Dashboard</a><a href="#protection" data-icon="shield">Protection</a><a href="#websites" data-icon="globe">Websites</a><a href="#rules" data-icon="filter">Custom rules</a><a href="#privacy" data-icon="lock">Privacy</a><a href="#general" data-icon="settings">General</a><a href="#about" data-icon="info">About</a>
+</nav>
+<main>
+<div id="problem" class="notice" role="alert" hidden></div>
+<section id="dashboard"><h1>Dashboard</h1>
+  <div class="stats"><div class="card"><strong id="total">0</strong><small>Blocked requests</small></div><div class="card"><strong id="ads">0</strong><small>Ads</small></div><div class="card"><strong id="trackers">0</strong><small>Trackers</small></div><div class="card"><strong id="level-name"></strong><small id="protection-state"></small></div></div>
+  <p id="count-help" class="muted"></p>
+  <div class="card"><h2>Blocked by type</h2><div id="breakdown"></div></div>
+  <div class="card"><h2>Recent activity</h2><div id="recent"></div></div>
+</section>
+<section id="protection"><h1>Protection</h1>
+  <div class="card"><label class="row"><span><b>Protection</b><small>Master switch for all blocking and privacy features</small></span><input id="enabled" type="checkbox"></label></div>
+  <div id="levels" class="levels detailed"></div>
+  <div class="card"><label class="row"><span><b>Popup protection</b><small>Stops pages opening windows you did not click for. Not every popup can be caught.</small></span><input id="blockPopups" type="checkbox"></label><label class="row"><span><b>Hide ad boxes</b><small>Hides leftover ad spaces. Active from Standard level up.</small></span><input id="hideAdElements" type="checkbox"></label><p class="muted">Reload open pages to apply popup and ad box changes.</p></div>
+</section>
+<section id="websites"><h1>Websites</h1>
+  <div class="card"><h2>Trusted sites</h2><p class="muted">Nothing is blocked while you are on these sites, including their subdomains.</p><form data-list="allowlist" class="add"><input type="text" aria-label="Domain" placeholder="example.com" autocomplete="off" spellcheck="false"><button class="primary" data-icon="plus">Trust</button></form><div id="allowlist"></div></div>
+  <div class="card"><h2>Blocked sites</h2><p class="muted">These addresses cannot load, whether you visit them or another page calls them.</p><form data-list="blocklist" class="add"><input type="text" aria-label="Domain" placeholder="example.com" autocomplete="off" spellcheck="false"><button class="primary" data-icon="plus">Block</button></form><div id="blocklist"></div></div>
+</section>
+<section id="rules"><h1>Custom rules</h1><div class="card">
+  <p>One rule per line. <code>||ads.example.com^</code> blocks a domain, <code>/banners/</code> blocks addresses containing that text, <code>@@||example.com^</code> makes an exception, and lines starting with <code>!</code> are notes.</p>
+  <textarea id="custom" rows="10" spellcheck="false" aria-label="Custom rules"></textarea><p id="rule-errors" class="muted" role="status"></p><button id="save-rules" class="primary" type="button">Save rules</button></div></section>
+<section id="privacy"><h1>Privacy</h1><div class="card"><label class="row"><span><b>Remove third-party cookies</b><small>Can sign you out of sites or break embedded videos and payments. Always on at Maximum level.</small></span><input id="blockThirdPartyCookies" type="checkbox"></label><label class="row"><span><b>Send Global Privacy Control</b><small>Asks sites not to sell or share your data. Sites may ignore it.</small></span><input id="sendGpc" type="checkbox"></label><label class="row"><span><b>Keep recent activity</b><small>Stores the last 30 blocked domains on this device only.</small></span><input id="logActivity" type="checkbox"></label></div>
+  <div class="card"><h2>What this extension stores</h2><p>Your settings, block counts and (if enabled) recently blocked domains. All of it stays in this browser. Nothing is sent anywhere, and there is no account or analytics.</p></div></section>
+<section id="general"><h1>General</h1><div class="card">
+  <label class="row"><span><b>Theme</b><small>System follows your device</small></span><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label class="row"><span><b>Count on toolbar icon</b><small>Shows blocked requests for the current tab, where the browser supports it</small></span><input id="showBadge" type="checkbox"></label></div>
+  <div class="card"><h2>Data</h2><div class="row"><span>Set block counts and activity back to zero</span><button class="danger" data-reset="stats" type="button" data-icon="trash">Clear statistics</button></div>
+  <div class="row"><span>Remove trusted sites, blocked sites and custom rules</span><button class="danger" data-reset="lists" type="button">Clear lists</button></div>
+  <div class="row"><span>Restore every setting to its starting value</span><button class="danger" data-reset="all" type="button">Reset everything</button></div></div></section>
+<section id="about"><h1>About</h1><div class="card about"><img src="../icons/icon-128.png" width="72" height="72" alt="Ad Blacker x Advanced Shield icon">
+  <h2>Ad Blacker x Advanced Shield</h2><p class="muted" id="version"></p><p>A browser extension that blocks a curated list of ad and tracker domains, with four protection levels and your own rules. It uses the browser’s built-in request filtering.</p>
+  <p id="credit"></p><div id="linkedin"></div><p class="muted">Icons by Lucide (ISC licence). No tracking and no remote code.</p></div></section>
+</main>
+<dialog id="confirm"><form method="dialog"><h2 id="confirm-title"></h2><p class="muted">This cannot be undone.</p><div><button value="no">Cancel</button><button value="yes" class="primary" id="confirm-yes"></button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="options.js"></script>
+</body></html>

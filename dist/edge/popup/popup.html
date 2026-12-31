@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ad Blacker x Advanced Shield</title><link rel="stylesheet" href="../ui/theme.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<div id="loading" class="spinner" role="status" aria-label="Loading"></div>
+<main id="app" hidden>
+  <header><img src="../icons/icon-48.png" width="32" height="32" alt=""><div><h1>Ad Blacker</h1><small>Advanced Shield</small></div><button id="settings" type="button" data-icon="settings" aria-label="Open dashboard and settings" title="Dashboard and settings"></button></header>
+  <div id="access" class="notice" hidden><span>Site access is needed to block anything.</span><button id="grant" type="button">Allow</button></div>
+  <div id="problem" class="notice" role="alert" hidden></div>
+  <section class="hero">
+    <button id="enabled" class="shield" type="button" aria-pressed="true" aria-label="Protection">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><path class="body" d="M64 6 115 24v36c0 31-20 52-51 63C33 112 13 91 13 60V24Z"/><path class="mark" d="M64 37v26M50 46a25 25 0 1 0 28 0"/></svg>
+    </button>
+    <h2 id="status-title"></h2><p id="status-text" class="muted"></p>
+  </section>
+  <section aria-label="Protection level"><div id="levels" class="levels"></div><p id="level-summary" class="muted summary"></p></section>
+  <section class="card site"><div class="row first"><span><b id="site-host"></b><small id="site-state"></small></span><button id="site-toggle" type="button"></button></div>
+    <div class="row"><span><b id="count">0</b><small id="count-note">requests blocked in total</small></span><button id="reload" type="button" data-icon="reload">Reload page</button></div></section>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<script type="module" src="popup.js"></script>
+</body></html>
